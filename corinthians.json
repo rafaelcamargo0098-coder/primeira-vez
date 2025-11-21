@@ -1,0 +1,38 @@
+[
+  {
+    "nome": "Sport Club Corinthians Paulista",
+    "descricao": "Clube de futebol brasileiro fundado em 1910, com grande história no futebol paulista e nacional.",
+    "link": "https://pt.wikipedia.org/wiki/Sport_Club_Corinthians_Paulista",
+    "tags": ["time", "futebol", "brasil"]
+  },
+  {
+    "nome": "Arena Corinthians",
+    "descricao": "Estádio inaugurado em 2014, localizado em Itaquera, São Paulo.",
+    "link": "https://pt.wikipedia.org/wiki/Arena_Corinthians",
+    "tags": ["estádio", "são paulo", "arquitetura"]
+  },
+  {
+    "nome": "Campeonatos e títulos",
+    "descricao": "Resumo dos principais títulos do clube, incluindo Campeonatos Brasileiros, Paulistas e a Copa Libertadores da América.",
+    "link": "https://pt.wikipedia.org/wiki/Hist%C3%B3ria_do_Sport_Club_Corinthians_Paulista",
+    "tags": ["títulos", "história", "torcida"]
+  },
+  {
+    "nome": "Sócio-torcedor",
+    "descricao": "Programas de associação que permitem aos torcedores contribuir e receber benefícios do clube.",
+    "link": "https://www.corinthians.com.br/socios",
+    "tags": ["sócio", "torcida", "associação"]
+  },
+  {
+    "nome": "Categorias de base",
+    "descricao": "Estrutura de formação de jogadores das categorias de base do clube, foco na revelação de talentos.",
+    "link": "https://pt.wikipedia.org/wiki/Categoria_de_base",
+    "tags": ["base", "formação", "jovens"]
+  },
+  {
+    "nome": "Iniciativas sociais",
+    "descricao": "Projetos e ações do clube voltados para a comunidade e inclusão social.",
+    "link": "https://pt.wikipedia.org/wiki/Sport_Club_Corinthians_Paulista#Identidade",
+    "tags": ["social", "comunidade", "valores"]
+  }
+]

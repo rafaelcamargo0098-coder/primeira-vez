@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIME DO POVO</title>
+    <link rel="stylesheet" href="./rafa.css">
+</head>
+<body>
+ <header>
+    <h1>time do povo</h1>
+    <div>
+        <label for="campoBusca" class="sr-only">Buscar</label>
+        <input type="text" id="campoBusca" placeholder="Buscar..." aria-label="Buscar">
+        <button type="button" id="btnBuscar">Buscar</button>
+    </div>
+ </header>
+    <main>
+        <section class="card-container">
+            <!-- <article class="card">
+<h2>Corinthians</h2>
+<p>
+O Corinthians é conhecido como o verdadeiro Time do Povo, um clube que nasceu da força e da união dos trabalhadores de São Paulo. Desde 1910</p>
+<a href="https://pt.wikipedia.org/wiki/Sport_Club_Corinthians_Paulista" target="_blank">saiba mais</a>
+
+            </article> -->
+        </section>
+        <section id="resultadosBusca">
+            <!-- Resultados da busca serão exibidos aqui -->
+        </section>
+        <p style="text-align: center;">O Corinthians é conhecido como o verdadeiro Time do Povo, um clube que nasceu da força e da união dos trabalhadores de São Paulo. Desde 1910, o Timão construiu uma história marcada por raça, superação e paixão incondicional da sua torcida. Não importa o momento: o Corinthians sempre entra em campo com o espírito de luta que define sua identidade. A Fiel é mais do que uma torcida — é um fenômeno que empurra o time em qualquer lugar do mundo. O Corinthians não é apenas um clube; é uma nação movida por amor, tradição e resistência.</p>
+
+
+    
+        <footer>
+        <ul class="footer-links">
+            <li>
+                <a href="https://www.corinthians.com.br/" target="_blank">pagina do time oficial</a>
+            </li>
+            <li>
+                <a href="https://www.facebook.com/rafael.camargo.881254/?locale=pt_BR" target="_blank">Facebook Do Dono do site</a>
+            </li>
+            <li>
+                <a href="https://pt.wikipedia.org/wiki/Sport_Club_Corinthians_Paulista" target="_blank" rel="noopener noreferrer">Wikipédia - Sport Club Corinthians Paulista</a>
+            </li>
+        </ul>
+        </footer>
+        <!-- Script embutido: renderização e busca (usa dados embutidos no script principal) -->
+        <script>
+        // scriptcorinthians.js (embutido) — carrega JSON, renderiza cards e implementa busca
+        (function(){
+            const DATA_FILE = 'corinthians.json';
+            let allItems = [];
+
+            async function loadData() {
+                try {
+                    const resp = await fetch(DATA_FILE, { cache: 'no-store' });
+                    if (!resp.ok) throw new Error('fetch failed: ' + resp.status);
+                    const data = await resp.json();
+                    allItems = Array.isArray(data) ? data : [];
+                    return;
+                } catch (err) {
+                    console.warn('Falha no fetch de', DATA_FILE, err);
+                }
+
+                try {
+                    const inline = document.getElementById('data-json');
+                    if (inline) {
+                        const parsed = JSON.parse(inline.textContent || inline.innerText || '[]');
+                        allItems = Array.isArray(parsed) ? parsed : [];
+                        return;
+                    }
+                } catch (err) {
+                    console.warn('Falha ao ler JSON inline', err);
+                }
+
+                allItems = [];
+            }
+
+            function createCard(item) {
+                const article = document.createElement('article');
+                article.className = 'card';
+
+                const h2 = document.createElement('h2');
+                h2.textContent = item.nome || 'Sem nome';
+                article.appendChild(h2);
+
+                if (item.data_criacao) {
+                    const small = document.createElement('small');
+                    small.textContent = 'Fundação: ' + item.data_criacao;
+                    article.appendChild(small);
+                }
+
+                if (item.descricao) {
+                    const p = document.createElement('p');
+                    p.textContent = item.descricao;
+                    article.appendChild(p);
+                }
+
+                if (Array.isArray(item.tags) && item.tags.length) {
+                    const tagsWrap = document.createElement('div');
+                    tagsWrap.className = 'tags';
+                    item.tags.forEach(t => {
+                        const span = document.createElement('span');
+                        span.className = 'tag';
+                        span.textContent = t;
+                        tagsWrap.appendChild(span);
+                    });
+                    article.appendChild(tagsWrap);
+                }
+
+                if (item.link) {
+                    const a = document.createElement('a');
+                    a.className = 'btn-saiba';
+                    a.href = item.link;
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    a.textContent = 'Saiba mais';
+                    article.appendChild(a);
+                }
+
+                return article;
+            }
+
+            function renderCards(items) {
+                const container = document.querySelector('.card-container');
+                if (!container) return;
+                container.innerHTML = '';
+                if (!items || items.length === 0) {
+                    container.innerHTML = '<p>Nenhum resultado.</p>';
+                    return;
+                }
+                const frag = document.createDocumentFragment();
+                items.forEach(it => frag.appendChild(createCard(it)));
+                container.appendChild(frag);
+            }
+
+            function showResultados(text) {
+                const el = document.getElementById('resultadosBusca');
+                if (!el) return;
+                el.textContent = text;
+            }
+
+            function normalize(v) { return (v || '').toString().toLowerCase(); }
+
+            function iniciarBusca() {
+                const campo = document.getElementById('campoBusca');
+                if (!campo) return;
+                const q = (campo.value || '').trim().toLowerCase();
+                if (!q) { renderCards(allItems); showResultados(allItems.length + ' resultados'); return; }
+                const results = allItems.filter(it => {
+                    if (!it) return false;
+                    if (normalize(it.nome).includes(q)) return true;
+                    if (normalize(it.descricao).includes(q)) return true;
+                    if (normalize(it.data_criacao).includes(q)) return true;
+                    if (Array.isArray(it.tags) && it.tags.some(t => normalize(t).includes(q))) return true;
+                    return false;
+                });
+                renderCards(results);
+                showResultados(results.length + ' resultados');
+            }
+
+            document.addEventListener('DOMContentLoaded', async () => {
+                await loadData();
+                renderCards(allItems);
+                showResultados(allItems.length + ' resultados');
+                const btn = document.getElementById('btnBuscar'); if (btn) btn.addEventListener('click', iniciarBusca);
+                const campo = document.getElementById('campoBusca'); if (campo) campo.addEventListener('keydown', e => { if (e.key === 'Enter') iniciarBusca(); });
+                window.iniciarBusca = iniciarBusca;
+            });
+        })();
+        </script>
+</body>
+</html>
